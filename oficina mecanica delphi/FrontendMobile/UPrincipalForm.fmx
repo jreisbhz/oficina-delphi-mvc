@@ -1,0 +1,90 @@
+object frmTablet: TfrmTablet
+  Left = 0
+  Top = 0
+  Caption = 'Oficina - App Mecânico'
+  ClientHeight = 480
+  ClientWidth = 320
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop, iPhone, iPad]
+  DesignerMasterStyle = 0
+  object Header: TToolBar
+    Align = Top
+    Size.Width = 320.000000000000000000
+    Size.Height = 44.000000000000000000
+    TabOrder = 0
+    object lblTitulo: TLabel
+      Align = Center
+      Margins.Left = 50.000000000000000000
+      Margins.Right = 50.000000000000000000
+      Size.Width = 143.000000000000000000
+      Size.Height = 44.000000000000000000
+      Text = 'Cadastro Veículo OCR'
+      TextSettings.HorzAlign = Center
+    end
+  end
+  object lblInstrucoes: TLabel
+    Align = Top
+    Margins.Top = 10.000000000000000000
+    Margins.Left = 10.000000000000000000
+    Margins.Right = 10.000000000000000000
+    Size.Width = 300.000000000000000000
+    Size.Height = 35.000000000000000000
+    Text = 'Tire uma foto da placa do veículo para cadastra-lo automaticamente via API:'
+    TextSettings.WordWrap = True
+  end
+  object btnTirarFotoPlaca: TButton
+    Align = Top
+    Margins.Top = 10.000000000000000000
+    Margins.Left = 20.000000000000000000
+    Margins.Right = 20.000000000000000000
+    Size.Width = 280.000000000000000000
+    Size.Height = 44.000000000000000000
+    TabOrder = 1
+    Text = '📸 Tirar Foto da Placa'
+    OnClick = btnTirarFotoPlacaClick
+  end
+  object imgPlaca: TImage
+    Align = Client
+    Margins.Top = 15.000000000000000000
+    Margins.Left = 15.000000000000000000
+    Margins.Right = 15.000000000000000000
+    Margins.Bottom = 15.000000000000000000
+    Size.Width = 290.000000000000000000
+    Size.Height = 160.000000000000000000
+    WrapMode = Fit
+  end
+  object MemoLogOcr: TMemo
+    Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+    DataDetectorTypes = []
+    Align = Bottom
+    Margins.Top = 5.000000000000000000
+    Margins.Left = 5.000000000000000000
+    Margins.Right = 5.000000000000000000
+    Margins.Bottom = 5.000000000000000000
+    Size.Width = 310.000000000000000000
+    Size.Height = 110.000000000000000000
+    TabOrder = 3
+  end
+  object RESTClientAPI: TRESTClient
+    Accept = 'application/json, text/plain; q=0.9, text/html;q=0.8,'
+    AcceptCharset = 'utf-8, *;q=0.8'
+    ContentType = 'application/json'
+    Params = <>
+    Left = 112
+    Top = 184
+  end
+  object RESTRequestAPI: TRESTRequest
+    AssignedValues = [rvConnectTimeout, rvReadTimeout]
+    Client = RESTClientAPI
+    Params = <>
+    Response = RESTResponseAPI
+    SynchronizedEvents = False
+    Left = 120
+    Top = 232
+  end
+  object RESTResponseAPI: TRESTResponse
+    Left = 120
+    Top = 280
+  end
+end
